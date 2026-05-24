@@ -35,3 +35,4 @@ AssinaturaController -> ArquivoTXT: salvar assinatura
 AssinaturaController --> TelaAssinatura: assinatura confirmada
 TelaAssinatura --> Assinante: exibir confirmação
 @enduml
+```
