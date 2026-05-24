@@ -1,3 +1,4 @@
+```mermaid
 @startuml
 actor Assinante
 boundary TelaAssinatura
