@@ -1,38 +1,35 @@
 ```mermaid
-@startuml
-actor Assinante
-boundary TelaAssinatura
-control AssinaturaController
-entity AssinanteEntity
-entity Plano
-entity Produto
-entity Endereco
-entity Pagamento
-entity Assinatura
-database ArquivoTXT
-participant "Operadora de Cartão" as Operadora
+sequenceDiagram
+    actor Assinante
+    participant Tela as TelaAssinatura
+    participant Controller as AssinaturaController
+    participant AssinanteEntity as Assinante
+    participant Plano
+    participant Produto
+    participant Endereco
+    participant Pagamento
+    participant ArquivoTXT
+    participant Operadora as Operadora de Cartão
 
-Assinante -> TelaAssinatura: iniciar assinatura
-TelaAssinatura -> AssinaturaController: validarCelular(celular)
-AssinaturaController -> AssinanteEntity: validarCelular(celular)
+    Assinante->>Tela: iniciar assinatura
+    Tela->>Controller: validarCelular(celular)
+    Controller->>AssinanteEntity: validarCelular(celular)
 
-TelaAssinatura -> AssinaturaController: selecionarPlano(plano)
-AssinaturaController -> Plano: criar plano
+    Tela->>Controller: selecionarPlano(plano)
+    Controller->>Plano: criar plano
 
-TelaAssinatura -> AssinaturaController: escolherProdutos(produtos)
-AssinaturaController -> Produto: adicionar produtos
+    Tela->>Controller: escolherProdutos(produtos)
+    Controller->>Produto: adicionar produtos
 
-TelaAssinatura -> AssinaturaController: informarEndereco(dados)
-AssinaturaController -> Endereco: criar endereço
+    Tela->>Controller: informarEndereco(dados)
+    Controller->>Endereco: criar endereço
 
-TelaAssinatura -> AssinaturaController: realizarPagamento(dadosCartao)
-AssinaturaController -> Pagamento: criar pagamento
-Pagamento -> Operadora: autorizar pagamento
-Operadora --> Pagamento: pagamento aprovado
+    Tela->>Controller: realizarPagamento(dadosCartao)
+    Controller->>Pagamento: criar pagamento
+    Pagamento->>Operadora: autorizar pagamento
+    Operadora-->>Pagamento: pagamento aprovado
 
-AssinaturaController -> Assinatura: confirmar assinatura
-AssinaturaController -> ArquivoTXT: salvar assinatura
-AssinaturaController --> TelaAssinatura: assinatura confirmada
-TelaAssinatura --> Assinante: exibir confirmação
-@enduml
+    Controller->>ArquivoTXT: salvar assinatura
+    Controller-->>Tela: assinatura confirmada
+    Tela-->>Assinante: exibir confirmação
 ```
